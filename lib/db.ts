@@ -18,7 +18,7 @@ export async function getCategories(userId: string): Promise<Category[]> {
 
 export async function getCategoryById(userId:string, id: number): Promise<Category> {
     const rows = await sql<Category[]>
-    `SELECT * FROM categories 
+    `SELECT id, name FROM categories
     where user_id = ${userId} and id = ${id}`;
     return rows[0] ?? null;
 }
