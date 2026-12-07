@@ -1,7 +1,12 @@
-import { clerkMiddleware } from '@clerk/nextjs/server';
+import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 
-export default clerkMiddleware();
-
+const isProtected = createRouteMatcher(['/expenses(.*)', '/categories(.*)', '/monthly(.*)', '/api(.*)']);
+export default clerkMiddleware(async (auth, req) => {
+    if (isProtected(req)) {
+        // 1. Si no inició sesión, lo manda a /sign-in
+        await auth.protect();
+    }
+});
 export const config = {
     matcher: [
         // Skip Next.js internals and all static files, unless found in search params
@@ -11,4 +16,4 @@ export const config = {
         // Always run for API routes
         '/(api|trpc)(.*)',
     ],
-};
+};                        
