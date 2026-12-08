@@ -3,7 +3,7 @@ export default async function Footer() {
     const year = new Date().getFullYear();
 
     return (
-        <footer className="border-t border-slate-700 px-6 py-4 text-base text-slate-400">
+        <footer className="bg-zinc-900 px-6 py-4 text-base text-zinc-400">
             <p>Copyright &copy; {year} | Marcos Ferreyra | All rights reserved</p>
         </footer>
     );

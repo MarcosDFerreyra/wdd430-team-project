@@ -11,7 +11,7 @@ const navLinks = [
 ];
 
 const linkClasses =
-    'block rounded-lg px-4 py-3 text-lg font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500';
+    'block rounded-lg px-4 py-3 text-lg font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400';
 
 export default function NavLinks() {
     const pathname = usePathname();
@@ -25,7 +25,7 @@ export default function NavLinks() {
                     <Link
                         key={href}
                         href={href}
-                        className={`${linkClasses} ${isActive ? 'bg-blue-900 text-slate-100' : 'text-slate-300 hover:bg-slate-800 hover:text-slate-100'}`}
+                        className={`${linkClasses} ${isActive ? 'bg-zinc-700 text-zinc-50' : 'text-zinc-300 hover:bg-zinc-700/60 hover:text-zinc-50'}`}
                         aria-current={isActive ? 'page' : undefined}
                     >
                         {label}

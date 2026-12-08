@@ -1,13 +1,14 @@
 import { Suspense } from "react";
 import CategoryCard from "@/components/CategoryCard";
-import { getCategories, getCategoryById } from "@/lib/db";
+import { getCategories} from "@/lib/db";
 import { auth } from "@clerk/nextjs/server";
+import Link from "next/link";
 
 async function CategoryList() {
     const { userId } = await auth();
     const categories = await getCategories(userId!);
     return (
-        <div>
+        <div className="flex flex-col gap-3">
             {categories.map((category) => (
                 <CategoryCard key={category.id} id={category.id} name={category.name} />
             ))}
@@ -18,9 +19,13 @@ async function CategoryList() {
 export default async function Categories() {
     return (
         <>
-            <h1 className="text-xl">Categories</h1>
+            <div className="mb-6 flex items-center justify-between">
+                <h1 className="text-2xl font-semibold text-zinc-900">Categories</h1>
+                <Link href={"/categories/new"} className="rounded-lg bg-zinc-800 px-4 py-2 text-base text-zinc-50 transition-colors hover:bg-zinc-700">New Category
+                </Link>
+            </div>
             <Suspense fallback={<p>Connecting...</p>}>
-                <CategoryList/>
+                <CategoryList />
             </Suspense>
         </>
     );
