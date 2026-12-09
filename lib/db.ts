@@ -50,3 +50,26 @@ export async function getExpensesById(userId: string, id: number): Promise<Expen
     where user_id = ${userId} and id = ${id}`;
     return rows[0] ?? null;
 }
+
+export async function getRecentExpenses(userId: string, limit : number): Promise<Expenses[]> {
+    return await sql<Expenses[]>`
+        SELECT
+            e.id, e.category_id, e.amount, e.date,
+            c.name AS category_name
+        FROM expenses e
+        LEFT JOIN categories c ON c.id = e.category_id
+        WHERE e.user_id = ${userId}
+        ORDER BY e.date DESC
+        limit ${limit};
+    `;
+}
+
+export async function getTotals(userId: string) {
+    const rows =  await sql`
+    SELECT
+        (SELECT COUNT(*) FROM expenses WHERE user_id = ${userId}) AS total_entries,
+        (SELECT COUNT(*) FROM categories WHERE user_id = ${userId}) AS total_categories,
+        (SELECT COALESCE(SUM(amount), 0) FROM expenses WHERE user_id = ${userId}) AS total_spent
+    `;
+    return rows[0];
+}

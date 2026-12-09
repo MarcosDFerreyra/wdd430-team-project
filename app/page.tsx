@@ -1,18 +1,21 @@
 import { Suspense } from "react";
-import { sql } from "@/lib/db";
+import Dashboard from "@/components/Dashboard";
+import Intro from "@/components/UserIntro";
+import { auth } from "@clerk/nextjs/server";
 
-async function DbTest() {
-  const rows = await sql`SELECT NOW()`;
-  return <p className="text-zinc-600">Database time: {String(rows[0].now)}</p>;
+async function HomeSeting() {
+  const { userId } = await auth();
+  return userId ? <Dashboard /> : <Intro />;
 }
 
 export default function Home() {
   return (
     <>
-      <h1 className="mb-2 text-2xl font-semibold text-zinc-900">Welcome To CashTrail</h1>
-      <Suspense fallback={<p>Connecting...</p>}>
-        <DbTest />
-      </Suspense>
+      <section>
+        <Suspense fallback={<p>Loading totals...</p>}>
+          <HomeSeting />
+        </Suspense>
+      </section>
     </>
   );
 }
