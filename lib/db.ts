@@ -22,3 +22,31 @@ export async function getCategoryById(userId:string, id: number): Promise<Catego
     where user_id = ${userId} and id = ${id}`;
     return rows[0] ?? null;
 }
+
+export interface Expenses {
+    id: number;
+    user_id?: string;
+    category_id: number | null;
+    amount: number | string;
+    date: Date | string;
+    category_name?: string | null;
+}
+
+export async function getExpenses(userId: string): Promise<Expenses[]> {
+    return await sql<Expenses[]>`
+        SELECT
+            e.id, e.category_id, e.amount, e.date,
+            c.name AS category_name
+        FROM expenses e
+        LEFT JOIN categories c ON c.id = e.category_id
+        WHERE e.user_id = ${userId}
+        ORDER BY e.date DESC
+    `;
+}
+
+export async function getExpensesById(userId: string, id: number): Promise<Expenses> {
+    const rows = await sql<Expenses[]>
+        `SELECT id, category_id, amount, date FROM expenses
+    where user_id = ${userId} and id = ${id}`;
+    return rows[0] ?? null;
+}

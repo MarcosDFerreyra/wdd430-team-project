@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import CategoryCard from "@/components/CategoryCard";
 import { getCategories} from "@/lib/db";
-import { auth } from "@clerk/nextjs/server";
+import { requireLogin } from "@/lib/userLogin";
 import Link from "next/link";
 
 async function CategoryList() {
-    const { userId } = await auth();
-    const categories = await getCategories(userId!);
+    const userId = await requireLogin();
+    const categories = await getCategories(userId);
     return (
         <div className="flex flex-col gap-3">
             {categories.map((category) => (

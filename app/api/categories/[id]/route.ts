@@ -13,7 +13,7 @@ export async function GET(request: Request,
     }
     const categories = await getCategoryById(userId!, id);
     if (!categories) {
-        return NextResponse.json({ error: "Categorie not found" }, { status: 404 })
+        return NextResponse.json({ error: "Category not found" }, { status: 404 })
     }
     return NextResponse.json(categories);
 }
