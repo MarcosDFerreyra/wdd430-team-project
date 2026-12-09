@@ -15,7 +15,7 @@ async function FormExpense() {
 export default function NewExpense() {
     return (
         <>
-            <h1 className="mb-6 text-2xl font-semibold text-zinc-900">New Expense</h1>
+            <h1 className="mb-10 text-4xl font-bold tracking-tight text-zinc-900">New Expense</h1>
             <Suspense fallback={<p>Connecting...</p>}>
                 <FormExpense/>
             </Suspense>

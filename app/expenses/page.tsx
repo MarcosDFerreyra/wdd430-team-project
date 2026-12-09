@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import ExpensesCard from "@/components/ExpenseCard";
 import { requireLogin } from "@/lib/userLogin";
-import { getExpenses, getCategoryById } from "@/lib/db";
+import { getExpenses } from "@/lib/db";
 import Link from "next/link";
 
 async function ExpensesList() {
@@ -24,9 +24,9 @@ async function ExpensesList() {
 export default function Expenses() {
     return (
         <>
-            <div className="mb-6 flex items-center justify-between">
-                <h1 className="text-2xl font-semibold text-zinc-900">Expenses</h1>
-                <Link href={"/expenses/new"} className="rounded-lg bg-zinc-800 px-4 py-2 text-base text-zinc-50 transition-colors hover:bg-zinc-700">New Expense
+            <div className="mb-10 flex items-center justify-between">
+                <h1 className="text-4xl font-bold tracking-tight text-zinc-900">Expenses</h1>
+                <Link href={"/expenses/new"} className="rounded-lg bg-zinc-800 px-4 py-2 text-base text-zinc-50 transition-colors hover:bg-zinc-700">New Entry
                 </Link>
             </div>
 
