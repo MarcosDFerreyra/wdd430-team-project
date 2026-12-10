@@ -8,7 +8,7 @@ import Link from "next/link";
 
 async function RecentExpenses() {
   const userId = await requireLogin();
-  const expenses = await getRecentExpenses(userId, 4 );
+  const expenses = await getRecentExpenses(userId, 7 );
   return (
     <div className="flex flex-col gap-3">
     
@@ -36,26 +36,19 @@ export default function Dashboard() {
         <Link href={"/expenses/new"} className="rounded-lg bg-zinc-800 px-4 py-2 text-base text-zinc-50 transition-colors hover:bg-zinc-700">New Entry
         </Link>
       </div>
-      <div className="grid grid-cols-2 gap-8">
-        {/* Espacio reservado para el gráfico */}
-        <div className="flex min-h-[420px] items-center justify-center rounded-xl border-2 border-dashed border-violet-200 bg-white/50 text-base text-zinc-400">
-          Chart coming soon
-        </div>
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <section className="md:col-span-2">
+          <h2 className="mb-3 text-lg font-medium text-zinc-600">Recent entries</h2>
+          <Suspense fallback={<p>Loading entries...</p>}>
+            <RecentExpenses />
+          </Suspense>
+        </section>
 
-        <div className="flex flex-col gap-8">
-          <section>
-            <h2 className="mb-3 text-lg font-medium text-zinc-600">Recent entries</h2>
-            <Suspense fallback={<p>Loading entries...</p>}>
-              <RecentExpenses />
-            </Suspense>
-          </section>
-
-          <section>
-            <Suspense fallback={<p>Loading totals...</p>}>
-              <Totals />
-            </Suspense>
-          </section>
-        </div>
+        <section className="md:mt-10">
+          <Suspense fallback={<p>Loading totals...</p>}>
+            <Totals />
+          </Suspense>
+        </section>
       </div>
     </>
   );

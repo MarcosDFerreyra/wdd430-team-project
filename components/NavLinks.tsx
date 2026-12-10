@@ -7,7 +7,7 @@ const navLinks = [
     { href: '/', label: 'Home' },
     { href: '/expenses', label: 'Expenses' },
     { href: '/categories', label: 'Categories' },
-    { href: '/monthly', label: 'Monthly' },
+    { href: '/summary', label: 'Summary' },
 ];
 
 const linkClasses =
