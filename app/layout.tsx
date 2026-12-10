@@ -32,7 +32,7 @@ export default function RootLayout({
         <ClerkProvider>
           <Header />
           <div className="flex flex-1 flex-wrap">
-            <aside className="w-full bg-zinc-800 px-4 py-6 sm:w-64">
+            <aside className="w-full bg-zinc-800 px-4 py-2 lg:w-64 lg:py-6">
               <Suspense>
               <NavLinks />
               </Suspense>

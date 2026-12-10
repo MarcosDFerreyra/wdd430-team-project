@@ -11,13 +11,13 @@ const navLinks = [
 ];
 
 const linkClasses =
-    'block rounded-lg px-4 py-3 text-lg font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400';
+    'block rounded-lg px-3 py-2 text-base lg:px-4 lg:py-3 lg:text-lg font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400';
 
 export default function NavLinks() {
     const pathname = usePathname();
 
     return (
-        <nav className="flex flex-col gap-1" aria-label="Main navigation">
+        <nav className="flex flex-row flex-wrap gap-1 lg:flex-col" aria-label="Main navigation">
             {navLinks.map(({ href, label }) => {
                 const isActive = pathname === href;
 
