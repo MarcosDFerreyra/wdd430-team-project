@@ -18,7 +18,7 @@ export default function ExpenseForm({ action, expense, categories }: {
     const [state, formAction, isPending] = useActionState(action, initialState);
 
     return (
-        <form action={formAction} className="flex max-w-2xl flex-col gap-6 rounded-xl border border-violet-100 bg-white p-8">
+        <form action={formAction} className="flex max-w-2xl flex-col gap-6 rounded-xl border border-violet-100 bg-white p-5 sm:p-8">
             {state.message ? (
                 <p className="rounded-lg bg-red-50 p-3 text-base text-red-700">{state.message}</p>
             ) : null}
@@ -49,7 +49,7 @@ export default function ExpenseForm({ action, expense, categories }: {
                 </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-4">
                 <div>
                     <label htmlFor="date" className={labelClass}>Date</label>
                     <input
@@ -95,7 +95,7 @@ export default function ExpenseForm({ action, expense, categories }: {
                 <button
                     type="submit"
                     disabled={isPending}
-                    className="rounded-lg bg-zinc-800 px-8 py-3 text-lg font-medium text-zinc-50 transition-colors hover:bg-zinc-700 disabled:opacity-60"
+                    className="flex-1 rounded-lg bg-zinc-800 px-8 py-3 text-lg sm:flex-none font-medium text-zinc-50 transition-colors hover:bg-zinc-700 disabled:opacity-60"
                 >
                     {isPending ? "Saving..." : expense ? "Update expense" : "Save expense"}
                 </button>
