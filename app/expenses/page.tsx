@@ -12,7 +12,7 @@ async function ExpensesList() {
     }
     return (
         <div className="flex flex-col gap-3">
-            <div className="grid grid-cols-3 gap-4 px-5 text-sm font-medium uppercase tracking-wide text-zinc-500">
+            <div className="hidden grid-cols-3 gap-4 px-5 text-sm md:grid font-medium uppercase tracking-wide text-zinc-500">
                 <span>Amount</span>
                 <span className="justify-self-center">Category</span>
                 <span className="flex justify-end gap-3"><span>Date</span><span className="w-8" aria-hidden="true"></span></span>
