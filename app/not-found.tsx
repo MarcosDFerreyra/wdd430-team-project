@@ -3,11 +3,11 @@ import Link from "next/link";
 export default function NotFound() {
     return (
         <section className="max-w-3xl">
-            <h1 className="mt-2 text-5xl font-bold tracking-tight text-zinc-900">
+            <h1 className="text-5xl font-bold tracking-tight text-zinc-900">
                 Page not found
             </h1>
             <p className="mt-4 text-xl text-zinc-600">
-                We couldn't find the page you're looking for.
+                We could not find the page you are looking for.
             </p>
             <Link
                 href="/"

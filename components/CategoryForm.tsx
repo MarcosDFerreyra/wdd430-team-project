@@ -9,7 +9,7 @@ export default function CategoryForm({ action, category }: {
     action: (prevState: State, formData: FormData) => Promise<State>;
     category?: { name: string };
 }) {
-    const [state, formAction, isPending] = useActionState(action, initialState);
+    const [state, formAction] = useActionState(action, initialState);
 
     return (
         <form action={formAction} className="flex max-w-md flex-col gap-4 rounded-lg border border-violet-100 bg-white p-6">

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import ExpenseForm from "@/components/ExpenseForm";
 import { createExpense } from "@/lib/action";
 import { requireLogin } from "@/lib/userLogin";
-import { getExpenses, getCategories} from "@/lib/db";
+import { getCategories } from "@/lib/db";
 
 
 async function FormExpense() {

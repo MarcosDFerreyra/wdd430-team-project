@@ -7,6 +7,9 @@ import Link from "next/link";
 async function ExpensesList() {
     const userId = await requireLogin();
     const expenses = await getExpenses(userId);
+    if (expenses.length === 0) {
+        return <p className="text-zinc-600">No expenses yet. Add your first one with New Entry.</p>;
+    }
     return (
         <div className="flex flex-col gap-3">
             <div className="grid grid-cols-3 gap-4 px-5 text-sm font-medium uppercase tracking-wide text-zinc-500">

@@ -11,7 +11,7 @@ export default function Intro() {
             </p>
             <SignUpButton>
                 <button className="mt-8 rounded-lg bg-violet-600 px-6 py-3 text-lg font-semibold text-white transition-colors hover:bg-violet-500">
-                    Get started, it's free
+                    Get started, it is free
                 </button>
             </SignUpButton>
 

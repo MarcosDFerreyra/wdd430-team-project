@@ -7,6 +7,9 @@ import Link from "next/link";
 async function CategoryList() {
     const userId = await requireLogin();
     const categories = await getCategories(userId);
+    if (categories.length === 0) {
+        return <p className="text-zinc-600">No categories yet. Create your first one with New Category.</p>;
+    }
     return (
         <div className="flex flex-col gap-3">
             {categories.map((category) => (

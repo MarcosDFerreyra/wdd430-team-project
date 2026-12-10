@@ -16,7 +16,7 @@ export async function getCategories(userId: string): Promise<Category[]> {
     return rows;
 }
 
-export async function getCategoryById(userId:string, id: number): Promise<Category> {
+export async function getCategoryById(userId:string, id: number): Promise<Category | null> {
     const rows = await sql<Category[]>
     `SELECT id, name FROM categories
     where user_id = ${userId} and id = ${id}`;
@@ -44,7 +44,7 @@ export async function getExpenses(userId: string): Promise<Expenses[]> {
     `;
 }
 
-export async function getExpensesById(userId: string, id: number): Promise<Expenses> {
+export async function getExpensesById(userId: string, id: number): Promise<Expenses | null> {
     const rows = await sql<Expenses[]>
         `SELECT id, category_id, amount, date FROM expenses
     where user_id = ${userId} and id = ${id}`;

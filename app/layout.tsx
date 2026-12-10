@@ -6,6 +6,18 @@ import Footer from "@/components/Footer";
 import NavLinks from "@/components/NavLinks";
 import { Suspense } from "react";
 
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: {
+    default: 'CashTrail',
+    template: '%s | Cashtrail',
+  },
+  description:
+    'A website to keep track of your expenses.',
+  metadataBase: new URL('https://wdd430-team-project-pi.vercel.app/'),
+};
+
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 

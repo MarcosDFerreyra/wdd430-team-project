@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import CategoryForm from "@/components/CategoryForm";
 import { updateCategory } from "@/lib/action";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { getCategoryById } from "@/lib/db";
 import { requireLogin } from "@/lib/userLogin";
 
@@ -19,7 +19,7 @@ async function EditCategoryForm(props: { params: Promise<{ id: string }> }) {
     return <CategoryForm action={updateCategory.bind(null, id.toString())} category={category}/>
 }
 
-export default async function NewCategory(props: { params: Promise<{ id: string }> }) {
+export default function EditCategory(props: { params: Promise<{ id: string }> }) {
     return (
         <>
             <h1 className="mb-10 text-4xl font-bold tracking-tight text-zinc-900">Edit Category</h1>

@@ -69,7 +69,7 @@ export async function updateCategory(id: string, prevState: State, formData: For
         `;
     } catch {
         return {
-            message: 'Database Error: Failed to create Category.',
+            message: 'Database Error: Failed to update Category.',
         };
     }
     revalidatePath('/categories')
@@ -137,7 +137,7 @@ export async function createExpense(prevState: StateExpenses, formData: FormData
     `;
     } catch {
         return {
-            message: 'Database Error: Failed to create Expenses.',
+            message: 'Database Error: Failed to create Expense.',
         };
 
     }
@@ -169,7 +169,7 @@ export async function updateExpenses(id: string, prevState: StateExpenses, formD
         WHERE user_id = ${userId} AND id = ${id}`;
     } catch {
         return {
-            message: 'Database Error: Failed to create Expenses.',
+            message: 'Database Error: Failed to update Expense.',
         };
     }
     revalidatePath('/expenses')
