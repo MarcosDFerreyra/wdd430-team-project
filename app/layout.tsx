@@ -37,7 +37,7 @@ export default function RootLayout({
               <NavLinks />
               </Suspense>
             </aside>
-            <main className="min-w-0 flex-1 bg-violet-50 p-8">{children}</main>
+            <main className="min-w-0 flex-1 bg-violet-50 p-5 sm:p-8">{children}</main>
           </div>
           <Footer />
         </ClerkProvider>

@@ -22,9 +22,9 @@ async function CategoryList() {
 export default async function Categories() {
     return (
         <>
-            <div className="mb-10 flex items-center justify-between">
-                <h1 className="text-4xl font-bold tracking-tight text-zinc-900">Categories</h1>
-                <Link href={"/categories/new"} className="rounded-lg bg-zinc-800 px-4 py-2 text-base text-zinc-50 transition-colors hover:bg-zinc-700">New Category
+            <div className="mb-10 flex items-center justify-between gap-4">
+                <h1 className="text-3xl font-bold sm:text-4xl tracking-tight text-zinc-900">Categories</h1>
+                <Link href={"/categories/new"} className="shrink-0 whitespace-nowrap rounded-lg bg-zinc-800 px-4 py-2 text-base text-zinc-50 transition-colors hover:bg-zinc-700">New Category
                 </Link>
             </div>
             <Suspense fallback={<p>Connecting...</p>}>
