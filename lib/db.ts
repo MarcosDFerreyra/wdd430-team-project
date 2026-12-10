@@ -73,3 +73,22 @@ export async function getTotals(userId: string) {
     `;
     return rows[0];
 }
+
+export interface Summary {
+    category_name: string | null;
+    total_spent: string;
+    entries: string;
+}
+
+export async function getSummary(userId: string, month: string) {
+    const rows = await sql<Summary[]>`
+    SELECT  c.name AS category_name, SUM(e.amount) AS total_spent, count(*) AS entries
+    FROM expenses e
+    LEFT JOIN categories c 
+    ON c.id = e.category_id
+    WHERE e.user_id = ${userId} and to_char(e.date, 'YYYY-MM') = ${month}
+    GROUP BY category_name
+    ORDER BY total_spent DESC
+    `;
+    return rows;
+}
