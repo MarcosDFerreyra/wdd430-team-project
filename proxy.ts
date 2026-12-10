@@ -1,6 +1,6 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 
-const isProtected = createRouteMatcher(['/expenses(.*)', '/categories(.*)', '/monthly(.*)', '/api(.*)']);
+const isProtected = createRouteMatcher(['/expenses(.*)', '/categories(.*)', '/summary(.*)', '/api(.*)']);
 export default clerkMiddleware(async (auth, req) => {
     if (isProtected(req)) {
         // 1. Si no inició sesión, lo manda a /sign-in
